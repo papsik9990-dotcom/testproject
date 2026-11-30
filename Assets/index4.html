@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мемори — Найди пары</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+    <header class="header">
+        <div> 
+            <!-- Выбор уровня сложности -->
+            <div class="dropdown">
+                <div class="lvl1" id="difficultyBtn">
+                    <p id="currentDifficultyText">Ур сложности: 6×6</p>
+                </div>
+                <div class="dropdown-menu" id="difficultyMenu">
+                    <div class="dropdown-item" data-size="4">Лёгкий (4×4)</div>
+                    <div class="dropdown-item active" data-size="6">Средний (6×6)</div>
+                </div>
+            </div>
+
+            <!-- Таблица рекордов -->
+            <div class="dropdown">
+                <div class="table1" id="recordsBtn">
+                    <p>таблица</p>
+                </div>
+                <div class="dropdown-menu dropdown-menu-right" id="recordsMenu">
+                    <div class="records-header">Лучшее время</div>
+                    <div class="records-row">
+                        <span>Лёгкий (4×4):</span>
+                        <strong id="record4">—</strong>
+                    </div>
+                    <div class="records-row">
+                        <span>Средний (6×6):</span>
+                        <strong id="record6">—</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Левая колонка: Таймер и Способности -->
+        <aside class="sidebar">
+            <div class="stats-block">
+                <div class="timer" id="timerDisplay">Таймер: 0:00</div>
+                <div class="pairs-counter" id="pairsDisplay">Найдено пар: 0 / 18</div>
+            </div>
+
+            <div class="abilities-section">
+                <h2 class="abilities-title">Способности</h2>
+                <div class="abilities-list">
+                    <!-- Способность 1: Подсказка -->
+                    <button class="ability-btn" id="hintBtn" title="Показать все карточки на 2 секунды">
+                        <span class="ability-badge" id="hintCount">1</span>
+                        <svg viewBox="0 0 64 64" class="ability-icon">
+                            <circle cx="32" cy="32" r="24" fill="none" stroke="#c8c9ce" stroke-width="2.5"/>
+                            <path d="M25 24c0-4 3.5-7 7.5-7s7.5 3 7.5 7c0 3.5-2.5 5.5-5.5 7-1.5.8-2 1.8-2 3.5v1.5" fill="none" stroke="#a6a8b0" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="32.5" cy="43" r="2" fill="#a6a8b0"/>
+                        </svg>
+                    </button>
+
+                    <!-- Способность 2: Заморозка -->
+                    <button class="ability-btn" id="freezeBtn" title="Остановить таймер на 10 секунд">
+                        <span class="ability-badge" id="freezeCount">1</span>
+                        <svg viewBox="0 0 64 64" class="ability-icon">
+                            <circle cx="32" cy="34" r="19" fill="none" stroke="#c8d9f0" stroke-width="2" stroke-dasharray="3 2"/>
+                            <rect x="29" y="10" width="6" height="4" rx="1" fill="#8bb0e8"/>
+                            <g stroke="#2962ff" stroke-width="2.2" stroke-linecap="round">
+                                <line x1="32" y1="22" x2="32" y2="46"/>
+                                <line x1="20" y1="34" x2="44" y2="34"/>
+                                <line x1="23.5" y1="25.5" x2="40.5" y2="42.5"/>
+                                <line x1="40.5" y1="25.5" x2="23.5" y2="42.5"/>
+                                <polyline points="29,25 32,28 35,25" fill="none"/>
+                                <polyline points="29,43 32,40 35,43" fill="none"/>
+                                <polyline points="23,31 26,34 23,37" fill="none"/>
+                                <polyline points="41,31 38,34 41,37" fill="none"/>
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+                <button class="restart-btn" id="restartBtn">Начать заново</button>
+            </div>
+        </aside>
+
+        <!-- Правая колонка: Игровая сетка -->
+        <section class="board-wrapper">
+            <div class="game-board" id="gameBoard"></div>
+        </section>
+    </main>
+
+    <!-- Модальное окно победы -->
+    <div class="modal-overlay" id="winModal">
+        <div class="modal-card">
+            <h2>Победа! 🎉</h2>
+            <p id="winMessage">Вы нашли все пары за 0:00</p>
+            <button class="restart-btn modal-btn" id="playAgainBtn">Сыграть ещё раз</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
